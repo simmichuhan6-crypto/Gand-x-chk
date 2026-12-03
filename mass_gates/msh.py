@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://apiprince0-c2c344a53b83.herokuapp.com/"
+API_BASE_URL = "https://apiprince0-c2c344a53b83.herokuapp.com"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
@@ -843,14 +843,14 @@ async def send_hit_log_to_group(bot: Bot, response_msg, user_obj, plan_name, pro
     safe_plan       = html_escape(str(plan_name))
 
     caption = (
-        f"<b><a href='https://t.me/Prince_Xtremee'>[  ɧ ι 𝛕  ]</a></b> <b>➵ ᏟꮋꭺꭱƦᏽꭼꭰ</b> <tg-emoji emoji-id=\"{get_next_charged_emoji_id()}\">💎</tg-emoji>\n"
+        f"<b><a href='https://t.me/CVVXCARELESS'>[  ɧ ι 𝛕  ]</a></b> <b>➵ ᏟꮋꭺꭱƦᏽꭼꭰ</b> <tg-emoji emoji-id=\"{get_next_charged_emoji_id()}\">💎</tg-emoji>\n"
         f"<b>Gᴀᴛᴇ ➵</b> <b>{gateway_display}</b>\n"
-        f"<b><a href='https://t.me/Prince_Xtremee'>⬡</a> Rᴀᴡ ➵</b> <code>{safe_response}</code> <tg-emoji emoji-id=\"5801044672658805468\">✨</tg-emoji>\n"
-        f"<b><a href='https://t.me/Prince_Xtremee'>⬡</a> ➵</b> <b>{user_link}</b> {plan_badge(safe_plan)}"
+        f"<b><a href='https://t.me/CVVXCARELESS'>⬡</a> Rᴀᴡ ➵</b> <code>{safe_response}</code> <tg-emoji emoji-id=\"5801044672658805468\">✨</tg-emoji>\n"
+        f"<b><a href='https://t.me/CVVXCARELESS'>⬡</a> ➵</b> <b>{user_link}</b> {plan_badge(safe_plan)}"
     )
     
     reply_markup = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="𝘾𝙃𝙆 𝕏 [𝙒 𝙄 𝙕] ", url=BOT, style="primary",
+        [InlineKeyboardButton(text="𝘾𝙃𝙆 𝕏 [CARELESS] ", url=BOT, style="primary",
         icon_custom_emoji_id="5445104308884370368")]
     ])
 
@@ -928,8 +928,8 @@ async def send_approved_msg_to_user(
         f'<tg-emoji emoji-id="5920055227133725805">💳</tg-emoji>\n'
         f'⤷ <code>{html_escape(cc_formatted)}</code>\n'
         f"━━━━━━━━━━━\n"
-        f'<b><a href="https://t.me/broken_wiz">⬢</a> Gᴀᴛᴇ ➵ {gateway_display} {api_price} {html_escape(str(currency))}</b>\n'
-        f'<b><a href="https://t.me/broken_wiz">⬡</a> Rᴀᴡ ➵ {safe_response}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬢</a> Gᴀᴛᴇ ➵ {gateway_display} {api_price} {html_escape(str(currency))}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬡</a> Rᴀᴡ ➵ {safe_response}</b>\n'
         f"━━━━━━━━━━━\n"
         f"<b>Tʏᴘᴇ ➵</b> <code>[ {bin_type} ]</code>\n"
         f"<b>Iɴꜰᴏ ➵</b> <code>{bin_scheme} - {bin_bank} - {bin_country}</code>\n"
