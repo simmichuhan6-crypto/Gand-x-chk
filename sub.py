@@ -484,7 +484,7 @@ def _key_db_sync(
     with get_db_connection() as conn:
         cur = conn.cursor()
         while len(generated) < count:
-            key = "careless-" + ''.join(
+            key = "WIZX-" + ''.join(
                 random.choices(string.ascii_uppercase + string.digits, k=10)
             ) + "-CHK"
             cur.execute(
@@ -1277,7 +1277,7 @@ async def claim_command(message: types.Message):
         
         # Build developer mention
         dev_id = data.get('created_by') or ADMIN_ID
-        dev_name = "🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄" if dev_id == ADMIN_ID else "𒉼 𝔦 乙"
+        dev_name = "🜲 CARELESS" if dev_id == ADMIN_ID else "CARELESS"
         try:
             dev_chat = await message.bot.get_chat(dev_id)
             if dev_id != ADMIN_ID:
@@ -1360,7 +1360,7 @@ async def me_command(message: types.Message):
         f"━━━━━━━━━━━━━━━━━━━━━\n"
         f"<b>𝐓𝐨𝐭𝐚𝐥 𝐂𝐡𝐞𝐜𝐤𝐞𝐝 ➺</b> <b>{total:,}</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━\n"
-        f'<b>𝐃𝐞𝐯 ➺</b> <a href="https://t.me/Prince_Xtremee">🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄</a>'
+        f'<b>𝐃𝐞𝐯 ➺</b> <a href="https://t.me/CVVXCARELESS">🜲 CARELESS</a>'
     )
     await message.reply(text, parse_mode="HTML", disable_web_page_preview=True)
 
@@ -1398,6 +1398,6 @@ async def all_command(message: types.Message):
         f"━━━━━━━━━━━━━━━━━━━━━\n"
         f"<b>𝐓𝐨𝐭𝐚𝐥 𝐂𝐡𝐞𝐜𝐤𝐞𝐝 ➺</b> <b>{total_checked:,}</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━\n"
-        f'<b>𝐃𝐞𝐯 ➺</b> <a href="https://t.me/broken_wiz">𒉼 𝔦 乙</a>'
+        f'<b>𝐃𝐞𝐯 ➺</b> <a href="https://t.me/CVVXCARELESS">CARELESS</a>'
     )
     await message.reply(text, parse_mode="HTML", disable_web_page_preview=True)
