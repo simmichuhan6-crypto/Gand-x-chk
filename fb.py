@@ -14,8 +14,8 @@ from aiogram.types import (
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-ADMIN_ID         = 8662263918  # Owner's Telegram ID
-FEEDBACK_CHANNEL = -1004451795534   # Channel where approved feedback is posted
+ADMIN_ID         = 8794716905  # Owner's Telegram ID
+FEEDBACK_CHANNEL = -1006060352182   # Channel where approved feedback is posted
 
 router = Router()
 
