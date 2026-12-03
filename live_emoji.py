@@ -52,6 +52,6 @@ def plan_badge(plan_name) -> str:
 def dev_badge() -> str:
     """Return the dev link with the animated trophy beside it."""
     return (
-        '<a href="https://t.me/Prince_Xtremee">🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄</a> '
+        '<a href="https://t.me/cvvxcareless">🜲 careless</a> '
         f'<tg-emoji emoji-id="{DEV_EMOJI_ID}">🏆</tg-emoji>'
     )
