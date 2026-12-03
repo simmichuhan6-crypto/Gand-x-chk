@@ -402,12 +402,12 @@ async def process_sp_check(
 
     elapsed = time.time() - check_started
     final_caption = (
-        f'<b><a href="https://t.me/broken_wiz">[⌭]</a> Sᴛᴀᴛᴜs ➵ {final_status}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">[⌭]</a> Sᴛᴀᴛᴜs ➵ {final_status}</b>\n'
         f"<tg-emoji emoji-id=\"5920055227133725805\">💳</tg-emoji>\n"
         f"⤷ <code>{formatted_cc}</code>\n"
         f"━━━━━━━━━━━\n"
-        f'<b><a href="https://t.me/broken_wiz">⬢</a> Gᴀᴛᴇ ➵ Sʜᴏᴘɪғʏ | 0.98USD</b>\n'
-        f'<b><a href="https://t.me/broken_wiz">⬡</a> Rᴀᴡ ➺ {response_raw}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬢</a> Gᴀᴛᴇ ➵ Sʜᴏᴘɪғʏ | 0.98USD</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬡</a> Rᴀᴡ ➺ {response_raw}</b>\n'
         f"━━━━━━━━━━━\n"
         f"<b>Tʏᴘᴇ ➵</b> <code>[ {type} ]</code>\n"
         f"<b>Iɴꜰᴏ ➵</b> <code>{bin_scheme} - {bin_bank} - {bin_country}</code>\n"
