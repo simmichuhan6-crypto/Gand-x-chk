@@ -132,15 +132,15 @@ BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
 
 START_IMAGE_URL     = "https://i.ibb.co/0ySTn3GZ/photo-AQAD-RZr-G7-Ha-IVR.jpg"
 #BCcode full link
-LOG_CHANNEL_ID      = -1004446787922
-BOT_LINK            = "https://t.me/Chk_peak_power_bot"
-REQUIRED_CHANNEL_ID = -1004451795534
-REQUIRED_GROUP_ID   = -1004446787922
-REQUIRED_GROUP2_ID  =-1004464619394
-CHANNEL_LINK        = "https://t.me/bothostingsupport"
-GROUP_LINK          = "https://t.me/+v-4oBbuTndljZmU5"
-GROUP2_LINK         = "https://t.me/soon463"
-OWNER_LINK = "https://t.me/Prince_Xtremee"
+LOG_CHANNEL_ID      = -1005842947914
+BOT_LINK            = "https://t.me/CARELESS_CHK_BOT"
+REQUIRED_CHANNEL_ID = -1005842947914
+REQUIRED_GROUP_ID   = -1006060352182
+REQUIRED_GROUP2_ID  = -1003759754541
+CHANNEL_LINK        = "https://t.me/CARELESS_LOGS"
+GROUP_LINK          = "https://t.me/CARELESS_FB"
+GROUP2_LINK         = "https://t.me/+EAl_sdaCAFtmMzg1"
+OWNER_LINK = "https://t.me/CVVXCARELESS"
 JOIN_TEXT = (
     "<tg-emoji emoji-id=\"6174632717750115359\">❓</tg-emoji> <b>Aᴄᴄᴇss Rᴇsᴛʀɪᴄᴛᴇᴅ</b> "
     "<tg-emoji emoji-id=\"5116151848855667552\">🚫</tg-emoji>\n\n"
@@ -228,7 +228,7 @@ EMOJI_DIAMOND   = "5359719332542718652"
 EMOJI_APPROVED  = "6100515480735321747"
 EMOJI_DECLINED  = "6100541628496219252"
 
-ADMIN_IDS = {8662263918}
+ADMIN_IDS = {8794716905}
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Button Helper
@@ -520,7 +520,7 @@ async def _get_profile_caption(user) -> str:
     phone = f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>'
     plate = f'<tg-emoji emoji-id="{EMOJI_PLATE}">🍽</tg-emoji>'
     return (
-        f'{_b(f"{_lnk("[⌭]")} 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 [𝙕𝙀𝙍𝙊]  𝕏 𝘾𝙃𝙆 {plate}")}\n'
+        f'{_b(f"{_lnk("[⌭]")} 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 [CARELESS]  𝕏 𝘾𝙃𝙆 {plate}")}\n'
         f"\n"
         f'{_b(f"{_lnk("⬢")} Usᴇʀ ➵ {ul}")}\n'
         f'{_b(f"{_lnk("⬡")} Usᴇʀ ID ➵ <code>{user.id}</code>")}\n'
