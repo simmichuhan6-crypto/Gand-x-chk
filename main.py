@@ -965,7 +965,7 @@ def _setting_text() -> str:
     else:
         status = f'<tg-emoji emoji-id="{EMOJI_DECLINED}">❌</tg-emoji> Visible'
     return (
-        '<b><a href="https://t.me/broken_wiz">[⌭]</a> Hide Setting</b>\n'
+        '<b><a href="https://t.me/cvvxcareless">[⌭]</a> Hide Setting</b>\n'
         '━━━━━━━━━━━\n'
         f'<b>Name is ➵ {status}</b>'
     )
