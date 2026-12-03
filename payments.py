@@ -31,8 +31,8 @@ PLISIO_API_BASE = "https://api.plisio.net/api/v1"
 PLISIO_EXPIRE_MIN = 60          # invoice lifetime in minutes
 PLISIO_POLL_SECONDS = 6         # how often we check the operation status
 
-LOG_CHANNEL_ID = -1004446787922 # purchase log channel (also pinned)
-BOT_LINK       = "https://t.me/Chk_peak_power_bot"   # deep-link base for /plan
+LOG_CHANNEL_ID = -1005842947914 # purchase log channel (also pinned)
+BOT_LINK       = "https://t.me/CARELESS_CHK_BOT"   # deep-link base for /plan
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # PLANS
@@ -776,7 +776,7 @@ async def _handle_payment_success(track_id: str):
     try:
         from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
         kb = InlineKeyboardMarkup(inline_keyboard=[[
-            InlineKeyboardButton(text="💬 Sᴜᴘᴘᴏʀᴛ", url="https://t.me/broken_wiz")
+            InlineKeyboardButton(text="💬 Sᴜᴘᴘᴏʀᴛ", url="https://t.me/CVVXCARELESS")
         ]])
         await bot.send_message(chat_id=user_id, text=dm_text,
                                parse_mode="HTML", reply_markup=kb)
@@ -1295,7 +1295,7 @@ async def apply_maintenance_compensation(bot):
         from live_emoji import dev_badge
         dev_link = dev_badge()
     except Exception:
-        dev_link = '<a href="https://t.me/broken_wiz">𒉼 𝔦 乙</a>'
+        dev_link = '<a href="https://t.me/CVVXCARELESS">CARELESS</a>'
 
     day_word = "Day" if days == 1 else "Days"
     for user_id, new_expiry in extended:
