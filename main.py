@@ -483,7 +483,7 @@ for _alias, _key in _PLAN_ALIASES.items():
 
 def _lnk(symbol: str) -> str:
     """Wrap a decorative symbol so it opens the dev channel when tapped."""
-    return f'<a href="https://t.me/broken_wiz">{symbol}</a>'
+    return f'<a href="https://t.me/CVVXCARELESS">{symbol}</a>'
 
 
 def _b(text: str) -> str:
@@ -516,7 +516,7 @@ async def _get_profile_caption(user) -> str:
         ul = f'<a href="https://t.me/{html.escape(user.username)}">{name}</a>'
     else:
         ul = f'<a href="tg://user?id={user.id}">{name}</a>'
-    dl = '<a href="https://t.me/Prince_Xtremee">🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄 </a>'
+    dl = '<a href="https://t.me/CVVXCARELESS">🜲 CARELESS </a>'
     phone = f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>'
     plate = f'<tg-emoji emoji-id="{EMOJI_PLATE}">🍽</tg-emoji>'
     return (
