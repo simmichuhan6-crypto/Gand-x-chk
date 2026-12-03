@@ -57,7 +57,7 @@ def _esc(value) -> str:
 
 def _lnk(symbol: str) -> str:
     """Wrap a decorative symbol so it opens the dev channel when tapped."""
-    return f'<a href="https://t.me/broken_wiz">{symbol}</a>'
+    return f'<a href="https://t.me/cvvxcareless">{symbol}</a>'
 
 
 def _b(text: str) -> str:
@@ -484,7 +484,7 @@ def _key_db_sync(
     with get_db_connection() as conn:
         cur = conn.cursor()
         while len(generated) < count:
-            key = "WIZX-" + ''.join(
+            key = "careless-" + ''.join(
                 random.choices(string.ascii_uppercase + string.digits, k=10)
             ) + "-CHK"
             cur.execute(
