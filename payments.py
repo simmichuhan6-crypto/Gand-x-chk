@@ -628,7 +628,7 @@ async def _refresh_invoice_caption(track_id: str, meta: Dict[str, str]):
                               url=(data.get("payment_data") or {}).get("invoice_url", ""),
                               style="primary")],
         [InlineKeyboardButton(text="Sᴜᴘᴘᴏʀᴛ",
-                              url="https://t.me/broken_wiz", style="primary")],
+                              url="https://t.me/cvvxcareless", style="primary")],
         [InlineKeyboardButton(text="« Bᴀᴄᴋ ᴛᴏ Pʟᴀɴs",
                               callback_data=f"pay_back_plans_{data.get('user_id', 0)}",
                               style="danger")],
@@ -921,7 +921,7 @@ def get_paid_button_keyboard(track_id: str, user_id: int, invoice_url: str):
     from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="Oᴘᴇɴ Pᴀʏᴍᴇɴᴛ Pᴀɢᴇ", url=invoice_url, style="primary")],
-        [InlineKeyboardButton(text="Sᴜᴘᴘᴏʀᴛ", url="https://t.me/broken_wiz", style="primary")],
+        [InlineKeyboardButton(text="Sᴜᴘᴘᴏʀᴛ", url="https://t.me/cvvxcareless", style="primary")],
         [InlineKeyboardButton(text="« Bᴀᴄᴋ ᴛᴏ Pʟᴀɴs", callback_data=f"pay_back_plans_{user_id}", style="danger")],
     ])
 
