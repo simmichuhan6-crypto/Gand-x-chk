@@ -124,9 +124,9 @@ def _display(value, default: str = "N/A") -> str:
     text = str(value).strip()
     return text or default
 
-HIT_LOG_GROUP_ID       = -1004446787922
-EXTRA_FORWARD_GROUP_ID = -1004450921715  # 👈 APNA NAYA GROUP ID YAHAN DAALO
-BOT = "https://t.me/Chk_peak_power_bot"
+HIT_LOG_GROUP_ID       = -1005842947914
+EXTRA_FORWARD_GROUP_ID = -1005671405597  # 👈 APNA NAYA GROUP ID YAHAN DAALO
+BOT = "https://t.me/CARELESS_CHK_BOT"
 
 BUTTON_LOCK_SECONDS = 30
 
@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://appii10-cd1c4e6d006d.herokuapp.com/"
+API_BASE_URL = "https://apiprince0-c2c344a53b83.herokuapp.com/"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
@@ -979,12 +979,12 @@ async def send_charged_msg_to_user(
     )
 
     caption = (
-        f'<b><a href="https://t.me/broken_wiz">[⌭]</a> Sᴛᴀᴛᴜs ➵ {final_status}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">[⌭]</a> Sᴛᴀᴛᴜs ➵ {final_status}</b>\n'
         f'<tg-emoji emoji-id="5920055227133725805">💳</tg-emoji>\n'
         f'⤷ <code>{html_escape(cc_formatted)}</code>\n'
         f"━━━━━━━━━━━\n"
-        f'<b><a href="https://t.me/broken_wiz">⬢</a> Gᴀᴛᴇ ➵ {gateway_display} {api_price} {html_escape(str(currency))}</b>\n'
-        f'<b><a href="https://t.me/broken_wiz">⬡</a> Rᴀᴡ ➵ {safe_response}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬢</a> Gᴀᴛᴇ ➵ {gateway_display} {api_price} {html_escape(str(currency))}</b>\n'
+        f'<b><a href="https://t.me/CVVXCARELESS">⬡</a> Rᴀᴡ ➵ {safe_response}</b>\n'
         f"━━━━━━━━━━━\n"
         f"<b>Tʏᴘᴇ ➵</b> <code>[ {bin_type} ]</code>\n"
         f"<b>Iɴꜰᴏ ➵</b> <code>{bin_scheme} - {bin_bank} - {bin_country}</code>\n"
@@ -1148,7 +1148,7 @@ async def update_progress_message(bot: Bot, session_id):
         f"<b>Dᴇᴄʟɪɴᴇᴅ ➺</b> <b>{session['dead']} </b><tg-emoji emoji-id=\"{CUSTOM_DECLINED_EMOJI_ID}\">❌</tg-emoji>\n"        
         f"<b>Eʀʀᴏʀ ➺</b> <b>{session['errors']} </b><tg-emoji emoji-id=\"6255910249362885846\">⚠️</tg-emoji> \n"
         f"<b>Eʟᴀᴘsᴇᴅ ➺</b> <b>{elapsed_str}</b> <tg-emoji emoji-id=\"5258419835922030550\">🕔</tg-emoji> \n"
-        f"<b>Dᴇᴠ ➺</b> <a href='https://t.me/Prince_Xtremee'>🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄</a> <tg-emoji emoji-id=\"5260681660189408650\">🏆</tg-emoji> <tg-emoji emoji-id=\"5429495925284296642\">🚬</tg-emoji> \n"
+        f"<b>Dᴇᴠ ➺</b> <a href='https://t.me/CVVXCARELESS'>🜲 CARELESS</a> <tg-emoji emoji-id=\"5260681660189408650\">🏆</tg-emoji> <tg-emoji emoji-id=\"5429495925284296642\">🚬</tg-emoji> \n"
     )
 
     if session.get('last_text') == text:
