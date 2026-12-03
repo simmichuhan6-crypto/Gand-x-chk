@@ -96,7 +96,7 @@ async def stats_command(message: types.Message):
                 "━━━━━━━━━━━━━━━━━━━━━\n"
                 "No charged cards found yet.\n"
                 "━━━━━━━━━━━━━━━━━━━━━\n"
-                "<b>Dᴇᴠ</b> ➺ <a href='https://t.me/broken_wiz'>𒉼 𝔦 乙</a> <tg-emoji emoji-id=\"5260681660189408650\">🏆</tg-emoji>"
+                "<b>Dᴇᴠ</b> ➺ <a href='https://t.me/CVVXCARELESS'>CARELESS</a> <tg-emoji emoji-id=\"5260681660189408650\">🏆</tg-emoji>"
             )
         else:
             header = (
