@@ -50,7 +50,7 @@ SPLIT_TIMEOUT_SECONDS   = 60
 MAX_CHUNK_SIZE          = 500_000
 
 # Admins — keep in sync with main.py ADMIN_IDS
-ADMIN_IDS: set = {8462705169}
+ADMIN_IDS: set = {8794716905}
 
 # ============================================================
 # LOGGING
@@ -579,18 +579,18 @@ async def clean_command(message: types.Message) -> None:
 
         caption = (
             f"{SEP}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> <b>𝗖𝗹𝗲𝗮𝗻𝗶𝗻𝗴 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲</b>\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> <b>𝗖𝗹𝗲𝗮𝗻𝗶𝗻𝗴 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲</b>\n"
             f"{SEP}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗧𝗼𝘁𝗮𝗹 𝗟𝗶𝗻𝗲𝘀 ➠ <b>{stats['total']:,}</b>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗩𝗮𝗹𝗶𝗱 ➠ <b>{stats['valid']:,}</b>\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗧𝗼𝘁𝗮𝗹 𝗟𝗶𝗻𝗲𝘀 ➠ <b>{stats['total']:,}</b>\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗩𝗮𝗹𝗶𝗱 ➠ <b>{stats['valid']:,}</b>\n"
             #f"❌ 𝗜𝗻𝘃𝗮𝗹𝗶𝗱    ➠ <code>{stats['invalid']:,}</code>\n"
             #f"🔄 𝗗𝘂𝗽𝗹𝗶𝗰𝗮𝘁𝗲𝘀 ➠ <code>{stats['duplicates']:,}</code>\n"
             #f"⏰ 𝗘𝘅𝗽𝗶𝗿𝗲𝗱    ➠ <code>{stats['expired']:,}</code>\n"
             #f"⚠️ 𝗜𝗻𝗰𝗼𝗺𝗽𝗹𝗲𝘁𝗲 ➠ <code>{stats['incomplete']:,}</code>\n"
             #f"{SEP}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗿𝗲𝗱𝗶𝘁𝘀 𝗟𝗲𝗳𝘁 ➠ <code>{new_bal}</code>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗖𝗿𝗲𝗱𝗶𝘁𝘀 𝗟𝗲𝗳𝘁 ➠ <code>{new_bal}</code>\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
+            f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
             f"{SEP}\n"
             
         )
@@ -687,14 +687,14 @@ async def split_command(message: types.Message, state: FSMContext) -> None:
 
     prompt = await message.reply(
         f"{SEP}\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> <b>𝗦𝗣𝗟𝗜𝗧 — 𝗙𝗶𝗹𝗲 𝗗𝗲𝘁𝗲𝗰𝘁𝗲𝗱</b>\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> <b>𝗦𝗣𝗟𝗜𝗧 — 𝗙𝗶𝗹𝗲 𝗗𝗲𝘁𝗲𝗰𝘁𝗲𝗱</b>\n"
         f"{SEP}\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <code>{doc.file_name}</code>\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗮𝗿𝗱𝘀 ➠ <code>{total_cards:,}</code>\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <code>{doc.file_name}</code>\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗖𝗮𝗿𝗱𝘀 ➠ <code>{total_cards:,}</code>\n"
         #f"{SEP}\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> 𝗥𝗲𝗽𝗹𝘆 𝘄𝗶𝘁𝗵 𝗮 𝗻𝘂𝗺𝗯𝗲𝗿\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> 𝗘𝘅. ➠ <code>5000</code>\n\n"
-        f"<a href='https://t.me/broken_wiz'>✧</a> 𝗔𝘂𝘁𝗼-𝗰𝗮𝗻𝗰𝗲𝗹 𝗶𝗻 {SPLIT_TIMEOUT_SECONDS}𝘀 — 𝘂𝘀𝗲 /cancel 𝘁𝗼 𝗮𝗯𝗼𝗿𝘁\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗥𝗲𝗽𝗹𝘆 𝘄𝗶𝘁𝗵 𝗮 𝗻𝘂𝗺𝗯𝗲𝗿\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗘𝘅. ➠ <code>5000</code>\n\n"
+        f"<a href='https://t.me/CVVXCARELESS'>✧</a> 𝗔𝘂𝘁𝗼-𝗰𝗮𝗻𝗰𝗲𝗹 𝗶𝗻 {SPLIT_TIMEOUT_SECONDS}𝘀 — 𝘂𝘀𝗲 /cancel 𝘁𝗼 𝗮𝗯𝗼𝗿𝘁\n"
         f"{SEP}",
         parse_mode="HTML",
         disable_web_page_preview=True,
@@ -796,8 +796,8 @@ async def split_receive_size(message: types.Message, state: FSMContext) -> None:
                 document=FSInputFile(path, filename=f"split{idx}.txt"),
                 caption=(
                     #f"{SEP}\n"
-                    f"<a href='https://t.me/broken_wiz'>✧</a> <b>𝗣𝗮𝗿𝘁 ➠ {idx} / {num_chunks}</b>\n"
-                    f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗮𝗿𝗱𝘀 ➠ <b>{card_count:,}</b>\n"
+                    f"<a href='https://t.me/cvvxcareless'>✧</a> <b>𝗣𝗮𝗿𝘁 ➠ {idx} / {num_chunks}</b>\n"
+                    f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗖𝗮𝗿𝗱𝘀 ➠ <b>{card_count:,}</b>\n"
                     #f"{SEP}"
                 ),
                 parse_mode="HTML",
@@ -805,14 +805,14 @@ async def split_receive_size(message: types.Message, state: FSMContext) -> None:
 
         await message.reply(
             f"{SEP}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> <b>𝗦𝗽𝗹𝗶𝘁 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲</b>\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> <b>𝗦𝗽𝗹𝗶𝘁 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲</b>\n"
             f"{SEP}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <b>{session.original_name}</b>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗧𝗼𝘁𝗮𝗹 𝗖𝗮𝗿𝗱𝘀 ➠ <b>{session.total_cards:,}</b>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗵𝘂𝗻𝗸 𝗦𝗶𝘇𝗲 ➠ <b>{chunk_size:,}</b>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗙𝗶𝗹𝗲𝘀 𝗦𝗲𝗻𝘁 ➠ <b>{num_chunks}</b>\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
-            f"<a href='https://t.me/broken_wiz'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <b>{session.original_name}</b>\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗧𝗼𝘁𝗮𝗹 𝗖𝗮𝗿𝗱𝘀 ➠ <b>{session.total_cards:,}</b>\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗖𝗵𝘂𝗻𝗸 𝗦𝗶𝘇𝗲 ➠ <b>{chunk_size:,}</b>\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗙𝗶𝗹𝗲𝘀 𝗦𝗲𝗻𝘁 ➠ <b>{num_chunks}</b>\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
+            f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
             f"{SEP}",
             parse_mode="HTML",
             disable_web_page_preview=True,
@@ -943,12 +943,12 @@ async def shuffle_command(message: types.Message) -> None:
                 f"{SEP}\n"
                 f"<a href='https://t.me/broken_wiz'>✧</a> <b>𝗦𝗵𝘂𝗳𝗳𝗹𝗲 𝗖𝗼𝗺𝗽𝗹𝗲𝘁𝗲</b>\n"
                 f"{SEP}\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <b>{doc.file_name}</b>\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗮𝗿𝗱𝘀 𝗦𝗵𝘂𝗳𝗳𝗹𝗲𝗱 ➠ <b>{count:,}</b>\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗔𝗹𝗴𝗼𝗿𝗶𝘁𝗵𝗺 ➠ <b>Fisher-Yates</b>\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗖𝗿𝗲𝗱𝗶𝘁𝘀 𝗟𝗲𝗳𝘁 ➠ <code>{new_bal}</code>\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
-                f"<a href='https://t.me/broken_wiz'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗦𝗼𝘂𝗿𝗰𝗲 ➠ <b>{doc.file_name}</b>\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗖𝗮𝗿𝗱𝘀 𝗦𝗵𝘂𝗳𝗳𝗹𝗲𝗱 ➠ <b>{count:,}</b>\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗔𝗹𝗴𝗼𝗿𝗶𝘁𝗵𝗺 ➠ <b>Fisher-Yates</b>\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗖𝗿𝗲𝗱𝗶𝘁𝘀 𝗟𝗲𝗳𝘁 ➠ <code>{new_bal}</code>\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗨𝘀𝗲𝗿 ➠ {_user_link(user)}\n"
+                f"<a href='https://t.me/cvvxcareless'>✧</a> 𝗗𝗲𝘃 ➠ {DEV_LINK}\n"
                 f"{SEP}"
             ),
             parse_mode="HTML",
