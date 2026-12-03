@@ -132,12 +132,12 @@ BOT_TOKEN = "8956609142:AAG1tIDq9HzYt9jVEuaffkpkXYT-4qHjVqs"
 
 START_IMAGE_URL     = "https://i.ibb.co/0ySTn3GZ/photo-AQAD-RZr-G7-Ha-IVR.jpg"
 #BCcode full link
-LOG_CHANNEL_ID      = -1005842947914
+LOG_CHANNEL_ID      = 8794716905
 BOT_LINK            = "https://t.me/CARELESS_CHK_BOT"
 REQUIRED_CHANNEL_ID = -1005842947914
 REQUIRED_GROUP_ID   = -1006060352182
 REQUIRED_GROUP2_ID  = -1003759754541
-CHANNEL_LINK        = "https://t.me/CARELESS_LOGS"
+CHANNEL_LINK        = "https://t.me/+fkGUHlTFcERiMjY1"
 GROUP_LINK          = "https://t.me/CARELESS_FB"
 GROUP2_LINK         = "https://t.me/+EAl_sdaCAFtmMzg1"
 OWNER_LINK = "https://t.me/CVVXCARELESS"
