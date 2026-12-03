@@ -20,9 +20,9 @@ except ImportError:
 # restricted to the owner. Keep in sync with main.py ADMIN_IDS.
 
 # Clickable bullet link (Telegram channel/username)
-BULLET_LINK = '<a href="https://t.me/Prince_Xtremee">⌬</a>'
+BULLET_LINK = '<a href="https://t.me/CVVXCARELESS">⌬</a>'
 
-OWNER_IDS: set = {8662263918}
+OWNER_IDS: set = {8794716905}
 
 router = Router()
 
@@ -220,7 +220,7 @@ def _collect_status() -> Tuple[str, dict]:
         #f"{BULLET_LINK} 𝐁𝐨𝐭 𝐔𝐩𝐭𝐢𝐦𝐞 ➠ <b>{bot_uptime_str}</b>\n"
         f"{BULLET_LINK} 𝐂𝐮𝐫𝐫𝐞𝐧𝐭 𝐓𝐢𝐦𝐞 ➠ <b>{current_time}</b>\n"
         f"{BULLET_LINK} 𝐋𝐚𝐬𝐭 𝐔𝐩𝐝𝐚𝐭𝐞𝐝 ➠ <b>{last_updated}</b>\n"
-        f"{BULLET_LINK} 𝐁𝐨𝐭 𝐁𝐲 ➠ <a href='tg://resolve?domain=Prince_Xtremee'>🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄</a>\n"
+        f"{BULLET_LINK} 𝐁𝐨𝐭 𝐁𝐲 ➠ <a href='tg://resolve?domain=cvvxcareless'>🜲 CARELESS</a>\n"
         "――――――――――――――――――――――"
     )
     
