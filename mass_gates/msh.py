@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "carelessxchkapis-a4780ef7.up.railway.app"
+API_BASE_URL = "https://kkkk-xeyg.vercel.app/shopii"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
