@@ -31,7 +31,7 @@ router = Router()
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-API_URL = "carelessxchkapis-a4780ef7.up.railway.app"
+API_URL = "https://kkkk-five-ruddy.vercel.app/shopii"
 
 SITES_FILE = "sites.txt"
 
