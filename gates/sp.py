@@ -57,7 +57,7 @@ async def get_anime_gif():
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-API_URL = "carelessxchkapis-a4780ef7.up.railway.app"
+API_URL = "https://kkkk-sx1p.vercel.app/shopii"
 SITES_FILE = "sites.txt"
 MAX_SITE_ROTATIONS = 20
 
