@@ -31,7 +31,7 @@ router = Router()
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-API_URL = "http://carders2.up.railway.app/shopii"
+API_URL = "carelessxchkapis-a4780ef7.up.railway.app"
 
 SITES_FILE = "sites.txt"
 
