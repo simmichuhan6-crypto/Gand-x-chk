@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "web-production-5cf702ec.up.railway.app/shopii"
+API_BASE_URL = "https://apiprince0-c2c344a53b83.herokuapp.com/"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
