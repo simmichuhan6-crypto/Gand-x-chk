@@ -515,9 +515,7 @@ def _plan_display(plan) -> str:
 
 
 async def _get_profile_caption(user) -> str:
-    credits_str, access_str, joined_str = await asyncio.to_thread(
-        _status_sync, user.id
-    )
+    credits_str, access_str, joined_str = await asyncio.to_thread(_status_sync, user.id)
 
     name = html.escape(str(user.first_name or "User"))
 
@@ -529,37 +527,41 @@ async def _get_profile_caption(user) -> str:
     dl = '<a href="https://t.me/CVVXCARELESS">CARELESS</a>'
 
     return (
-        '<b>Thanks For Coming</b>\n'
-        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
-
-        f'<tg-emoji emoji-id="5445388803223091254">𝗧</tg-emoji> '
-        f'<b>NAME ➜</b> {ul}\n'
-
-        f'<tg-emoji emoji-id="5445260044398524944">𝗩𝗘</tg-emoji> '
-        f'<b>CHAT ➜</b> <code>{user.id}</code>\n'
-
-        f'<tg-emoji emoji-id="5258096772776991776">𝗡</tg-emoji> '
-        f'<b>PLAN ➜</b> {html.escape(_plan_display(access_str))}\n'
-
-        f'<tg-emoji emoji-id="5447602197439218445">❤</tg-emoji> '
-        f'<b>JOINED ➜</b> {html.escape(joined_str)}\n'
-
-        f'<tg-emoji emoji-id="5444862970377040012">💰</tg-emoji> '
-        f'<b>CREDIT ➜</b> {html.escape(credits_str)}\n'
+        '<b><tg-emoji emoji-id="4915791289489818259">❄️</tg-emoji> '
+        'Welcome to CARELESS '
+        '<tg-emoji emoji-id="6233303538676541503">☑️</tg-emoji></b>\n'
 
         '<b>━━━━━━━━━━━━━━━━━━</b>\n'
 
-        f'<tg-emoji emoji-id="5444860552310457690">2</tg-emoji> '
-        f'<b>VERSION ➜</b> {BOT_VERSION}\n'
+        '<tg-emoji emoji-id="5445174334031166029">👤</tg-emoji> '
+        f'<b>User :</b> {ul}\n'
 
-        f'<tg-emoji emoji-id="5447381715293074599">⚠️</tg-emoji> '
-        f'<b>DEV ➜</b> {dl}\n'
+        '<tg-emoji emoji-id="5301275719681190738">♟</tg-emoji> '
+        f'<b>User ID :</b> <code>{user.id}</code>\n'
+
+        '<tg-emoji emoji-id="5257969839313526622">📂</tg-emoji> '
+        f'<b>Access :</b> <b>{_plan_display(access_str)}</b>\n'
+
+        '<tg-emoji emoji-id="4958610528588008305">✅</tg-emoji> '
+        f'<b>Credits :</b> <b>{html.escape(credits_str)}</b>\n'
+
+        '<tg-emoji emoji-id="4956461073550017373">🥷</tg-emoji> '
+        f'<b>Joined :</b> <b>{html.escape(joined_str)}</b>\n'
 
         '<b>━━━━━━━━━━━━━━━━━━</b>\n'
 
-        '<b>SELECT AN OPTION</b> '
-        '<tg-emoji emoji-id="5447453226498552490">✨</tg-emoji>'
-        '<tg-emoji emoji-id="5447651546613449378">✨</tg-emoji>'
+        '<tg-emoji emoji-id="5042306247047513767">🏅</tg-emoji> '
+        '<b>Choose an option below.</b>\n'
+
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+
+        '<tg-emoji emoji-id="5433818199982378380">🛡️</tg-emoji> '
+        f'<b>Dev :</b> {dl} '
+        f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>\n'
+
+        '<tg-emoji emoji-id="5116163917713769254">⚒️</tg-emoji> '
+        f'<b>Build :</b> <b>{BOT_VERSION}</b> '
+        '<tg-emoji emoji-id="6233303538676541503">☑️</tg-emoji>'
     )
     
 
