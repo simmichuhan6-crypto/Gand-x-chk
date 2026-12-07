@@ -142,11 +142,16 @@ GROUP_LINK          = "https://t.me/CARELESS_FB"
 GROUP2_LINK         = "https://t.me/+EAl_sdaCAFtmMzg1"
 OWNER_LINK = "https://t.me/CVVXCARELESS"
 JOIN_TEXT = (
-    "<tg-emoji emoji-id=\"6174632717750115359\">❓</tg-emoji> <b>Aᴄᴄᴇss Rᴇsᴛʀɪᴄᴛᴇᴅ</b> "
-    "<tg-emoji emoji-id=\"5116151848855667552\">🚫</tg-emoji>\n\n"
-    "<tg-emoji emoji-id=\"6124902618574625426\">👑</tg-emoji> <b>Tᴏ Usᴇ Tʜɪs Bᴏᴛ Yᴏᴜ Mᴜsᴛ Bᴇ Nᴇᴇᴅ ᴛᴏ Jᴏɪɴ Oᴜʀ </b>"
-    "<b>Cʜᴀɴɴᴇʟ & Gʀᴏᴜᴘ Cʜᴀᴛ.</b>\n\n"
-    "<tg-emoji emoji-id=\"4904845878868575100\">😇</tg-emoji> <b>Cʟɪᴄᴋ Vᴇʀɪғʏ Aғᴛᴇʀ Jᴏɪɴɪɴɢ.</b>"
+    "<b>【❄】 Aᴄᴄᴇss Lᴏᴄᴋᴇᴅ</b> "
+    "<tg-emoji emoji-id=\"4958610528588008305\">❌</tg-emoji>\n"
+    "━━━━━━━━━━━━━━━━━━\n"
+    "<b>Jᴏɪɴ Aʟʟ Tʜʀᴇᴇ Tᴏ Uɴʟᴏᴄᴋ</b> "
+    "<tg-emoji emoji-id=\"4956612582816351459\">✅</tg-emoji>\n"
+    "<tg-emoji emoji-id=\"5318770787925113164\">⚫</tg-emoji> <b>Lᴏɢs : CARELESS Bᴏᴛ Lᴏɢs</b>\n"
+    "<tg-emoji emoji-id=\"5318770787925113164\">⚫</tg-emoji> <b>Hɪᴛs : CARELESS Bᴏᴛ Hɪᴛs</b>\n"
+    "<tg-emoji emoji-id=\"5318770787925113164\">⚫</tg-emoji> <b>Gʀᴏᴜᴘ : CARELESS Bᴏᴛ Cʜᴀᴛ</b>\n"
+    "━━━━━━━━━━━━━━━━━━\n"
+    "<b>Aʟʟ Fᴇᴀᴛᴜʀᴇs Rᴇsᴛʀɪᴄᴛᴇᴅ ⚠️</b>"
 )
 
 PRICING_TEXT = (
