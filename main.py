@@ -539,9 +539,9 @@ async def _get_profile_caption(user) -> str:
         f'<b>{separator}</b>\n'
         f'<b><tg-emoji emoji-id="6233303538676541503">🏅</tg-emoji> Choose an option below.</b>\n'
         f'<b>{separator}</b>\n'
-        f'<b><tg-emoji emoji-id="5042306247047513767">ℹ️</tg-emoji> Owner : {owner_link}</b>\n'
-        f'<b><tg-emoji emoji-id="5433818199982378380">🌟</tg-emoji> Dev : {dev_link}</b>\n'
-        f'<b><tg-emoji emoji-id="5116163917713769254">★</tg-emoji> Build : {BOT_VERSION} '
+        f'<b><tg-emoji emoji-id="5042306247047513767">ℹ️</tg-emoji> Owner : {CVVXZEXX}</b>\n'
+        f'<b><tg-emoji emoji-id="5433818199982378380">🌟</tg-emoji> Dev : {CVVXCARELESS}</b>\n'
+        f'<b><tg-emoji emoji-id="5116163917713769254">★</tg-emoji> Build : {1.0} '
         f'<tg-emoji emoji-id="6233303538676541503">🏅</tg-emoji></b>'
     )
 
