@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://aimbotxshopi2.xfdcore.xyz/shopify"
+API_BASE_URL = "https://dazzzlerxchk-a46fcfa711b0.herokuapp.com/shopii"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
