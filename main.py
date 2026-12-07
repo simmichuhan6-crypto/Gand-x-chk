@@ -520,18 +520,21 @@ async def _get_profile_caption(user) -> str:
     phone = f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>'
     plate = f'<tg-emoji emoji-id="{EMOJI_PLATE}">🍽</tg-emoji>'
     return (
-        f'{_b(f"{_lnk("[⌭]")} 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 [CARELESS]  𝕏 𝘾𝙃𝙆 {plate}")}\n'
-        f"\n"
-        f'{_b(f"{_lnk("⬢")} Usᴇʀ ➵ {ul}")}\n'
-        f'{_b(f"{_lnk("⬡")} Usᴇʀ ID ➵ <code>{user.id}</code>")}\n'
-        f'{_b(f"{_lnk("⬢")} Pʟᴀɴ ➵ {_plan_display(access_str)}")}\n'
-        f'{_b(f"{_lnk("⬡")} Cʀᴇᴅɪᴛs ➵ {html.escape(credits_str)}")}\n'
-        f'{_b(f"{_lnk("⬢")} Jᴏɪɴᴇᴅ ➵ {html.escape(joined_str)}")}\n'
-        f'{_b("━━━━━━━━━━━━━━━")}\n'
-        f'{_b(f"{_lnk("⎔")} Vᴇʀsɪᴏɴ ➵ ᴠ{BOT_VERSION}")}\n'
-        f'{_b(f"{_lnk("⎔")} Dᴇᴠ ➵ {dl} {phone}")}\n'
-        f'{_b("━━━━━━━━━━━━━━━")}\n'
-        f'{_b("Choose an option below.")}'
+          '<b><tg-emoji emoji-id="4915791289489818259">❄️</tg-emoji> '
+        f'Welcome to CARELESS {plate}</b>\n'
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+        f'<tg-emoji emoji-id="5445174334031166029">👤</tg-emoji>  User      : <b>{ul}</b>\n'
+        f'<tg-emoji emoji-id="5301275719681190738">♟</tg-emoji>  User ID   : <code>{user.id}</code>\n'
+        f'<tg-emoji emoji-id="5257969839313526622">📂</tg-emoji>  Access    : <b>{_plan_display(access_str)}</b>\n'
+        f'<tg-emoji emoji-id="4958610528588008305">🟢</tg-emoji>  Credits   : <b>{html.escape(credits_str)}</b>\n'
+        f'<tg-emoji emoji-id="4956461073550017373">🧙</tg-emoji>  Joined    : <b>{html.escape(joined_str)}</b>\n'
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+        f'<tg-emoji emoji-id="5042306247047513767">💎</tg-emoji>  Version : <b>v{BOT_VERSION}</b>\n'
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+        '<tg-emoji emoji-id="5433818199982378380">🛡</tg-emoji>  Dev : <b><a href="https://t.me/CVVXCARELESS">@CVVXCARELESS</a></b>\n'
+        '<tg-emoji emoji-id="5116163917713769254">✦</tg-emoji>  <b>Build : 5.0</b>\n'
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+        '<tg-emoji emoji-id="6233303538676541503">☑️</tg-emoji>  <b>Choose an option below.</b>'
     )
 
 
