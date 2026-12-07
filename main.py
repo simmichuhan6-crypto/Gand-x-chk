@@ -128,7 +128,7 @@ from split import (
 # BOT CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-BOT_TOKEN = "9277555121:AAGb_d0b6Wwp2rLaQfbWLp99ZhpmCNhHM2k"
+BOT_TOKEN = "8956609142:AAExM698R4oKtDHKw6Usujiln-G6rkHmQHU"
 
 START_IMAGE_URL     = "https://i.ibb.co/0ySTn3GZ/photo-AQAD-RZr-G7-Ha-IVR.jpg"
 #BCcode full link
