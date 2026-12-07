@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://spring-greencrawdad.onpella.app/shopii"
+API_BASE_URL = "https://aimbotxshopi2.xfdcore.xyz/shopify"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
