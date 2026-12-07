@@ -511,29 +511,53 @@ def _plan_display(plan) -> str:
 
 async def _get_profile_caption(user) -> str:
     credits_str, access_str, joined_str = await asyncio.to_thread(_status_sync, user.id)
+
     name = html.escape(str(user.first_name or "User"))
+
     if user.username:
         ul = f'<a href="https://t.me/{html.escape(user.username)}">{name}</a>'
     else:
         ul = f'<a href="tg://user?id={user.id}">{name}</a>'
-    dl = '<a href="https://t.me/CVVXCARELESS">🜲 CARELESS </a>'
-    phone = f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>'
-    plate = f'<tg-emoji emoji-id="{EMOJI_PLATE}">🍽</tg-emoji>'
-    return (
-        f'{_b(f"{_lnk("[⌭]")} 𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 [CARELESS]  𝕏 𝘾𝙃𝙆 {plate}")}\n'
-        f"\n"
-        f'{_b(f"{_lnk("⬢")} Usᴇʀ ➵ {ul}")}\n'
-        f'{_b(f"{_lnk("⬡")} Usᴇʀ ID ➵ <code>{user.id}</code>")}\n'
-        f'{_b(f"{_lnk("⬢")} Pʟᴀɴ ➵ {_plan_display(access_str)}")}\n'
-        f'{_b(f"{_lnk("⬡")} Cʀᴇᴅɪᴛs ➵ {html.escape(credits_str)}")}\n'
-        f'{_b(f"{_lnk("⬢")} Jᴏɪɴᴇᴅ ➵ {html.escape(joined_str)}")}\n'
-        f'{_b("━━━━━━━━━━━━━━━")}\n'
-        f'{_b(f"{_lnk("⎔")} Vᴇʀsɪᴏɴ ➵ ᴠ{BOT_VERSION}")}\n'
-        f'{_b(f"{_lnk("⎔")} Dᴇᴠ ➵ {dl} {phone}")}\n'
-        f'{_b("━━━━━━━━━━━━━━━")}\n'
-        f'{_b("Choose an option below.")}'
-    )
 
+    dl = '<a href="https://t.me/CVVXCARELESS">CARELESS</a>'
+
+    return (
+        '<b><tg-emoji emoji-id="4915791289489818259">❄️</tg-emoji> '
+        'Welcome to CARELESS '
+        '<tg-emoji emoji-id="6233303538676541503">☑️</tg-emoji></b>\n'
+
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+
+        '<tg-emoji emoji-id="5445174334031166029">👤</tg-emoji> '
+        f'<b>User :</b> {ul}\n'
+
+        '<tg-emoji emoji-id="5301275719681190738">♟</tg-emoji> '
+        f'<b>User ID :</b> <code>{user.id}</code>\n'
+
+        '<tg-emoji emoji-id="5257969839313526622">📂</tg-emoji> '
+        f'<b>Access :</b> <b>{_plan_display(access_str)}</b>\n'
+
+        '<tg-emoji emoji-id="4958610528588008305">✅</tg-emoji> '
+        f'<b>Credits :</b> <b>{html.escape(credits_str)}</b>\n'
+
+        '<tg-emoji emoji-id="4956461073550017373">🥷</tg-emoji> '
+        f'<b>Joined :</b> <b>{html.escape(joined_str)}</b>\n'
+
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+
+        '<tg-emoji emoji-id="5042306247047513767">🏅</tg-emoji> '
+        '<b>Choose an option below.</b>\n'
+
+        '<b>━━━━━━━━━━━━━━━━━━</b>\n'
+
+        '<tg-emoji emoji-id="5433818199982378380">🛡️</tg-emoji> '
+        f'<b>Dev :</b> {dl} '
+        f'<tg-emoji emoji-id="{EMOJI_PHONE}">📱</tg-emoji>\n'
+
+        '<tg-emoji emoji-id="5116163917713769254">⚒️</tg-emoji> '
+        f'<b>Build :</b> <b>{BOT_VERSION}</b> '
+        '<tg-emoji emoji-id="6233303538676541503">☑️</tg-emoji>'
+    )
 
 def mask_receipt_id(receipt_id):
     parts = receipt_id.split('-')
