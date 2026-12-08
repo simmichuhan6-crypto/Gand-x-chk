@@ -621,7 +621,7 @@ def format_page_content(state: Dict, elapsed: float, is_working: bool) -> str:
     stats = get_statistics(results)
     
     # Format the header with statistics
-    LINK = "https://t.me/broken_wiz"
+    LINK = "https://t.me/CVVXCARELESS"
     text = (
         f'<b><a href="{LINK}">⬢</a> Pʀᴏɢʀᴇss ➵ {len(results)}/{state["total_cards"]}</b>\n'
         f'<b><a href="{LINK}">⬡</a> ᏟꮋꭺꭱƦᏽꭼꭰ ➵ {stats["charged"]}</b>\n'
