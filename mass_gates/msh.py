@@ -175,7 +175,8 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "http://shopifyapi-01-uv0bjm-0840d3-66-29-128-239.sslip.io"
+API_BASE_URL = "`https://apiforotherr-a2d87ea00449.herokuapp.com/`
+"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
