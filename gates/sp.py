@@ -57,7 +57,7 @@ async def get_anime_gif():
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-API_URL = "web-production-5cf702ec.up.railway.app/shopii"
+API_URL = "https://apiforotherr-a2d87ea00449.herokuapp.com/"
 SITES_FILE = "sites.txt"
 MAX_SITE_ROTATIONS = 20
 
