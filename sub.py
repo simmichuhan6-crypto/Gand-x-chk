@@ -1072,7 +1072,7 @@ async def info_command(message: types.Message):
         f'{_b(f"{_lnk("⬡")} Eɴᴅɪɴɢ ᴏɴ ➺ {_esc(ending_str)}")}\n'
         f'{_b(f"{_lnk("⬢")} Jᴏɪɴᴇᴅ ➺ {_esc(joined_disp)}")}\n'
         f'━━━━━━━━━━━━━━\n'
-        f'{_b(f"{_lnk("⎔")} Dᴇᴠ ➺ <a href=\"https://t.me/broken_wiz\">𒉼 𝔦 乙</a>")}'
+        f'{_b(f"{_lnk("⎔")} Dᴇᴠ ➺ <a href=\"https://t.me/CVVXCARELESS\">CARELESS</a>")}'
     )
     await message.reply(text, parse_mode="HTML")
 
