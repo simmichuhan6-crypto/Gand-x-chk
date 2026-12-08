@@ -136,7 +136,7 @@ async def stats_command(message: types.Message):
 
             footer = (
                 "━━━━━━━━━━━━━━━━━━━━━\n"
-                '<tg-emoji emoji-id="5260681660189408650">🏆</tg-emoji> <b>Dᴇᴠ</b> ➺ <a href="https://t.me/Prince_Xtremee">🜲 𝚸 𝐑 𐎂 𝚴 𝐂 𝐄</a>'
+                '<tg-emoji emoji-id="5260681660189408650">🏆</tg-emoji> <b>Dᴇᴠ</b> ➺ <a href="https://t.me/CVVXCARELESS">🜲 CARELESS</a>'
             )
             
             text = header + list_text + footer
