@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://web-production-17f5c83b.up.railway.app"
+API_BASE_URL = "http://shopifyapi-01-uv0bjm-0840d3-66-29-128-239.sslip.io"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
