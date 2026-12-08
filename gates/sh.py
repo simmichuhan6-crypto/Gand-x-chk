@@ -31,7 +31,7 @@ router = Router()
 # CONFIGURATION
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-API_URL = "https://kkkk-five-ruddy.vercel.app/shopii"
+API_URL = "https://apiforotherr-a2d87ea00449.herokuapp.com/"
 
 SITES_FILE = "sites.txt"
 
