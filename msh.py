@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "web-production-5cf702ec.up.railway.app/shopii"
+API_BASE_URL = "https://apiforotherr-a2d87ea00449.herokuapp.com"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
@@ -1154,7 +1154,7 @@ async def update_progress_message(bot: Bot, session_id):
         f"<b>Errors : {session['errors']} </b><tg-emoji emoji-id=\"4956611513369494230\">⭐</tg-emoji>\n"
         f"<b>Time : {elapsed_str}</b>\n"
         f"<b>User : {user_display}</b>\n"
-        f"<b>Owner : <a href='https://t.me/CVVXCARELESS'>𝐀𝐇𝐌𝐀𝐃</a></b>\n"
+        f"<b>Owner : <a href='https://t.me/CVVXCARELESS'>𝐂𝐀𝐑𝐄𝐋𝐄𝐒𝐒</a></b>\n"
         f"<b>Dev : <a href='https://t.me/CVVXCARELESS'>𝐂𝐀𝐑𝐄𝐋𝐄𝐒𝐒</a></b>"
     )
 
@@ -1788,7 +1788,7 @@ async def process_mass_check_background(
         f"<b>Errors : 0 </b><tg-emoji emoji-id=\"4956611513369494230\">⭐</tg-emoji>\n"
         f"<b>Time : 0s</b>\n"
         f"<b>User : {init_user_display}</b>\n"
-        f"<b>Owner : <a href='https://t.me/CVVXCARELESS'>𝐀𝐇𝐌𝐀𝐃</a></b>\n"
+        f"<b>Owner : <a href='https://t.me/CVVXCARELESS'>𝐂𝐀𝐑𝐄𝐋𝐄𝐒𝐒</a></b>\n"
         f"<b>Dev : <a href='https://t.me/CVVXCARELESS'>𝐂𝐀𝐑𝐄𝐋𝐄𝐒𝐒</a></b>"
     )
 
