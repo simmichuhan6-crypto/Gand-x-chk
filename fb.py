@@ -129,18 +129,24 @@ def _admin_keyboard(pid: str) -> InlineKeyboardMarkup:
 
 def _channel_caption(user: types.User, hit_text: str) -> str:
     """Create caption for channel post."""
-    # Get user's display name (first_name or last_name or username)
-    user_display = user.first_name or user.last_name or user.username or "User"
+    # Get user's display NAME (never the @username) — clicking it opens their profile
+    user_display = user.first_name or user.last_name or "User"
     user_link = f'<a href="tg://user?id={user.id}">{escape(user_display)}</a>'
     note_part = hit_text if hit_text else "—"
-    
+
     return (
-        f'<b><tg-emoji emoji-id=\"5956561749070057536\">👍</tg-emoji> Nᴇᴡ Fᴇᴇᴅʙᴀᴄᴋ</b>\n'
+        f'<b><tg-emoji emoji-id=\"4956719506027185156\">👍</tg-emoji> Feedback</b>\n'
         f'<b>━━━━━━━━━━━━</b>\n'
-        f'<b><tg-emoji emoji-id=\"5445174334031166029\">😵</tg-emoji> Usᴇʀ ➺</b> {user_link}\n'
-        f'<b><tg-emoji emoji-id=\"5445358884480916784\">😎</tg-emoji> ID ➺</b> {user.id}\n'
-        f'<b><tg-emoji emoji-id=\"5445344161333015312\">⭐️</tg-emoji> Mᴇssᴀɢᴇ ➺ {note_part}</b>\n'
+        f'<b>Nᴀᴍᴇ ➺</b> {user_link}\n'
+        f'<b>ID ➺</b> <code>{user.id}</code>\n'
+        f'<b>⭐️ Mᴇssᴀɢᴇ ➺ {note_part}</b>\n'
     )
+
+def _channel_keyboard() -> InlineKeyboardMarkup:
+    """Blue 'Buy Now' button shown under the channel post, opens the bot."""
+    return InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="🛒 Buy Now", url="https://t.me/careless_chk_bot")]
+    ])
 
 def _build_input_media(msg: types.Message, caption: str = "", parse_mode: str = "HTML") -> Optional[Any]:
     """Build an InputMedia* object for send_media_group."""
@@ -346,6 +352,13 @@ async def fb_approve(callback: types.CallbackQuery):
                     chat_id=FEEDBACK_CHANNEL,
                     media=media_items
                 )
+                # Telegram media groups can't carry an inline keyboard,
+                # so the Buy Now button goes out as its own linked message.
+                await callback.bot.send_message(
+                    chat_id=FEEDBACK_CHANNEL,
+                    text="⬆️",
+                    reply_markup=_channel_keyboard()
+                )
             else:
                 # Fallback: send first message
                 await callback.bot.forward_message(
@@ -361,13 +374,15 @@ async def fb_approve(callback: types.CallbackQuery):
                     chat_id=FEEDBACK_CHANNEL,
                     photo=file_id,
                     caption=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
             else:
                 await callback.bot.send_message(
                     chat_id=FEEDBACK_CHANNEL,
                     text=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
 
         elif media_type == "video":
@@ -377,13 +392,15 @@ async def fb_approve(callback: types.CallbackQuery):
                     chat_id=FEEDBACK_CHANNEL,
                     video=file_id,
                     caption=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
             else:
                 await callback.bot.send_message(
                     chat_id=FEEDBACK_CHANNEL,
                     text=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
 
         elif media_type == "animation":
@@ -393,13 +410,15 @@ async def fb_approve(callback: types.CallbackQuery):
                     chat_id=FEEDBACK_CHANNEL,
                     animation=file_id,
                     caption=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
             else:
                 await callback.bot.send_message(
                     chat_id=FEEDBACK_CHANNEL,
                     text=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
 
         elif media_type == "document":
@@ -409,13 +428,15 @@ async def fb_approve(callback: types.CallbackQuery):
                     chat_id=FEEDBACK_CHANNEL,
                     document=file_id,
                     caption=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
             else:
                 await callback.bot.send_message(
                     chat_id=FEEDBACK_CHANNEL,
                     text=caption,
-                    parse_mode="HTML"
+                    parse_mode="HTML",
+                    reply_markup=_channel_keyboard()
                 )
 
         elif media_type == "mixed_album":
@@ -425,34 +446,40 @@ async def fb_approve(callback: types.CallbackQuery):
                 if file_id:
                     msg_type = _detect_media(msg)
                     item_caption = caption if i == 0 else ""
-                    
+                    is_last = (i == len(msgs) - 1)
+                    item_markup = _channel_keyboard() if is_last else None
+
                     if msg_type == "photo":
                         await callback.bot.send_photo(
                             chat_id=FEEDBACK_CHANNEL,
                             photo=file_id,
                             caption=item_caption,
-                            parse_mode="HTML" if item_caption else None
+                            parse_mode="HTML" if item_caption else None,
+                            reply_markup=item_markup
                         )
                     elif msg_type == "video":
                         await callback.bot.send_video(
                             chat_id=FEEDBACK_CHANNEL,
                             video=file_id,
                             caption=item_caption,
-                            parse_mode="HTML" if item_caption else None
+                            parse_mode="HTML" if item_caption else None,
+                            reply_markup=item_markup
                         )
                     elif msg_type == "animation":
                         await callback.bot.send_animation(
                             chat_id=FEEDBACK_CHANNEL,
                             animation=file_id,
                             caption=item_caption,
-                            parse_mode="HTML" if item_caption else None
+                            parse_mode="HTML" if item_caption else None,
+                            reply_markup=item_markup
                         )
                     elif msg_type == "document":
                         await callback.bot.send_document(
                             chat_id=FEEDBACK_CHANNEL,
                             document=file_id,
                             caption=item_caption,
-                            parse_mode="HTML" if item_caption else None
+                            parse_mode="HTML" if item_caption else None,
+                            reply_markup=item_markup
                         )
                     await asyncio.sleep(0.2)  # Small delay between messages
 
@@ -461,7 +488,8 @@ async def fb_approve(callback: types.CallbackQuery):
                 chat_id=FEEDBACK_CHANNEL,
                 text=caption,
                 parse_mode="HTML",
-                disable_web_page_preview=True
+                disable_web_page_preview=True,
+                reply_markup=_channel_keyboard()
             )
 
         # Update admin message to show success
