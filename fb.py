@@ -219,11 +219,15 @@ async def _post_to_channel_with_emoji(bot, msgs, media_type, caption, keyboard) 
         )
         return
 
+    # copyMessage was tried here to attach the button to the same message,
+    # but it is a new bot-authored message under the hood (not a true
+    # forward), so Telegram strips the premium emoji just like a direct
+    # send does. forward_messages is the only confirmed way to keep the
+    # emoji alive, so every post — single item or album — goes through it,
+    # and the Buy Now button always ships as its own follow-up message.
     try:
-        # Forward the staged post into the channel — this is what keeps the premium emoji alive.
         await bot.forward_messages(chat_id=FEEDBACK_CHANNEL, from_chat_id=ADMIN_ID, message_ids=staged_ids)
     finally:
-        # Clean up the staged copy from the admin's DM either way.
         for mid in staged_ids:
             try:
                 await bot.delete_message(chat_id=ADMIN_ID, message_id=mid)
