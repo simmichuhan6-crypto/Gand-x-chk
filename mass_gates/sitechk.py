@@ -25,7 +25,7 @@ ADMIN_IDS = [8662263918]
 TEST_CARD = "4000223372377978|05|29|651"
 
 # API Configuration
-API_BASE_URL = "http://carders2.up.railway.app/shopii"
+API_BASE_URL = "https://apiforotherr-a2d87ea00449.herokuapp.com"
 #API_BASE_URL = "http://38.247.142.170:2000/shopii"
 # FIX #1: Increased timeout from 30s to 45s — many Shopify sites are slow
 API_TIMEOUT = 90
