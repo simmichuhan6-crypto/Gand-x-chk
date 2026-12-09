@@ -148,6 +148,91 @@ def _channel_keyboard() -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="🛒 Buy Now", url="https://t.me/careless_chk_bot")]
     ])
 
+async def _post_to_channel_with_emoji(bot, msgs, media_type, caption, keyboard) -> None:
+    """
+    Post the approved feedback into FEEDBACK_CHANNEL with custom/premium
+    emoji intact.
+
+    Telegram silently downgrades <tg-emoji> to plain emoji whenever a bot
+    sends a message DIRECTLY to a channel — this is a platform limitation,
+    not something parse_mode or the emoji id can fix. Forwarded messages
+    are exempt from that downgrade, so we stage the post in the admin's DM
+    first, forward the staged copy into the channel, then clean up the DM.
+    Inline keyboards never survive a forward, so the Buy Now button always
+    ships as its own follow-up message.
+    """
+    staged_ids: list[int] = []
+
+    if media_type == "photo_album" and len(msgs) > 1:
+        media_items = []
+        for i, msg in enumerate(msgs):
+            inp = _build_input_media(msg, caption=caption if i == 0 else "")
+            if inp:
+                media_items.append(inp)
+        if media_items:
+            sent = await bot.send_media_group(chat_id=ADMIN_ID, media=media_items)
+            staged_ids = [m.message_id for m in sent]
+
+    elif media_type == "mixed_album":
+        for i, msg in enumerate(msgs):
+            file_id = _get_file_id(msg)
+            if not file_id:
+                continue
+            msg_type = _detect_media(msg)
+            item_caption = caption if i == 0 else ""
+            pm = "HTML" if item_caption else None
+            sent = None
+            if msg_type == "photo":
+                sent = await bot.send_photo(chat_id=ADMIN_ID, photo=file_id, caption=item_caption, parse_mode=pm)
+            elif msg_type == "video":
+                sent = await bot.send_video(chat_id=ADMIN_ID, video=file_id, caption=item_caption, parse_mode=pm)
+            elif msg_type == "animation":
+                sent = await bot.send_animation(chat_id=ADMIN_ID, animation=file_id, caption=item_caption, parse_mode=pm)
+            elif msg_type == "document":
+                sent = await bot.send_document(chat_id=ADMIN_ID, document=file_id, caption=item_caption, parse_mode=pm)
+            if sent:
+                staged_ids.append(sent.message_id)
+            await asyncio.sleep(0.2)
+
+    else:
+        file_id = _get_file_id(msgs[0]) if msgs else None
+        sent = None
+        if media_type == "photo" and file_id:
+            sent = await bot.send_photo(chat_id=ADMIN_ID, photo=file_id, caption=caption, parse_mode="HTML")
+        elif media_type == "video" and file_id:
+            sent = await bot.send_video(chat_id=ADMIN_ID, video=file_id, caption=caption, parse_mode="HTML")
+        elif media_type == "animation" and file_id:
+            sent = await bot.send_animation(chat_id=ADMIN_ID, animation=file_id, caption=caption, parse_mode="HTML")
+        elif media_type == "document" and file_id:
+            sent = await bot.send_document(chat_id=ADMIN_ID, document=file_id, caption=caption, parse_mode="HTML")
+        else:
+            sent = await bot.send_message(chat_id=ADMIN_ID, text=caption, parse_mode="HTML", disable_web_page_preview=True)
+        if sent:
+            staged_ids.append(sent.message_id)
+
+    if not staged_ids:
+        # Nothing could be staged — last-resort fallback, straight forward of the original.
+        await bot.forward_message(
+            chat_id=FEEDBACK_CHANNEL,
+            from_chat_id=msgs[0].chat.id,
+            message_id=msgs[0].message_id
+        )
+        return
+
+    try:
+        # Forward the staged post into the channel — this is what keeps the premium emoji alive.
+        await bot.forward_messages(chat_id=FEEDBACK_CHANNEL, from_chat_id=ADMIN_ID, message_ids=staged_ids)
+    finally:
+        # Clean up the staged copy from the admin's DM either way.
+        for mid in staged_ids:
+            try:
+                await bot.delete_message(chat_id=ADMIN_ID, message_id=mid)
+            except Exception:
+                pass
+
+    if keyboard:
+        await bot.send_message(chat_id=FEEDBACK_CHANNEL, text="⬆️", reply_markup=keyboard)
+
 def _build_input_media(msg: types.Message, caption: str = "", parse_mode: str = "HTML") -> Optional[Any]:
     """Build an InputMedia* object for send_media_group."""
     fid = _get_file_id(msg)
@@ -338,159 +423,15 @@ async def fb_approve(callback: types.CallbackQuery):
     caption = _channel_caption(user, hit_text)
 
     try:
-        # Handle different media types
-        if media_type == "photo_album" and len(msgs) > 1:
-            # Send as media group
-            media_items = []
-            for i, msg in enumerate(msgs):
-                inp = _build_input_media(msg, caption=caption if i == 0 else "")
-                if inp:
-                    media_items.append(inp)
-            
-            if media_items:
-                await callback.bot.send_media_group(
-                    chat_id=FEEDBACK_CHANNEL,
-                    media=media_items
-                )
-                # Telegram media groups can't carry an inline keyboard,
-                # so the Buy Now button goes out as its own linked message.
-                await callback.bot.send_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    text="⬆️",
-                    reply_markup=_channel_keyboard()
-                )
-            else:
-                # Fallback: send first message
-                await callback.bot.forward_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    from_chat_id=msgs[0].chat.id,
-                    message_id=msgs[0].message_id
-                )
-
-        elif media_type == "photo":
-            file_id = _get_file_id(msgs[0])
-            if file_id:
-                await callback.bot.send_photo(
-                    chat_id=FEEDBACK_CHANNEL,
-                    photo=file_id,
-                    caption=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-            else:
-                await callback.bot.send_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    text=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-
-        elif media_type == "video":
-            file_id = _get_file_id(msgs[0])
-            if file_id:
-                await callback.bot.send_video(
-                    chat_id=FEEDBACK_CHANNEL,
-                    video=file_id,
-                    caption=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-            else:
-                await callback.bot.send_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    text=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-
-        elif media_type == "animation":
-            file_id = _get_file_id(msgs[0])
-            if file_id:
-                await callback.bot.send_animation(
-                    chat_id=FEEDBACK_CHANNEL,
-                    animation=file_id,
-                    caption=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-            else:
-                await callback.bot.send_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    text=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-
-        elif media_type == "document":
-            file_id = _get_file_id(msgs[0])
-            if file_id:
-                await callback.bot.send_document(
-                    chat_id=FEEDBACK_CHANNEL,
-                    document=file_id,
-                    caption=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-            else:
-                await callback.bot.send_message(
-                    chat_id=FEEDBACK_CHANNEL,
-                    text=caption,
-                    parse_mode="HTML",
-                    reply_markup=_channel_keyboard()
-                )
-
-        elif media_type == "mixed_album":
-            # Handle mixed albums by sending each item separately
-            for i, msg in enumerate(msgs):
-                file_id = _get_file_id(msg)
-                if file_id:
-                    msg_type = _detect_media(msg)
-                    item_caption = caption if i == 0 else ""
-                    is_last = (i == len(msgs) - 1)
-                    item_markup = _channel_keyboard() if is_last else None
-
-                    if msg_type == "photo":
-                        await callback.bot.send_photo(
-                            chat_id=FEEDBACK_CHANNEL,
-                            photo=file_id,
-                            caption=item_caption,
-                            parse_mode="HTML" if item_caption else None,
-                            reply_markup=item_markup
-                        )
-                    elif msg_type == "video":
-                        await callback.bot.send_video(
-                            chat_id=FEEDBACK_CHANNEL,
-                            video=file_id,
-                            caption=item_caption,
-                            parse_mode="HTML" if item_caption else None,
-                            reply_markup=item_markup
-                        )
-                    elif msg_type == "animation":
-                        await callback.bot.send_animation(
-                            chat_id=FEEDBACK_CHANNEL,
-                            animation=file_id,
-                            caption=item_caption,
-                            parse_mode="HTML" if item_caption else None,
-                            reply_markup=item_markup
-                        )
-                    elif msg_type == "document":
-                        await callback.bot.send_document(
-                            chat_id=FEEDBACK_CHANNEL,
-                            document=file_id,
-                            caption=item_caption,
-                            parse_mode="HTML" if item_caption else None,
-                            reply_markup=item_markup
-                        )
-                    await asyncio.sleep(0.2)  # Small delay between messages
-
-        else:  # Text only
-            await callback.bot.send_message(
-                chat_id=FEEDBACK_CHANNEL,
-                text=caption,
-                parse_mode="HTML",
-                disable_web_page_preview=True,
-                reply_markup=_channel_keyboard()
-            )
+        # Stage in the admin's DM then forward into the channel — this is
+        # what keeps <tg-emoji> premium emoji alive (see _post_to_channel_with_emoji).
+        await _post_to_channel_with_emoji(
+            bot=callback.bot,
+            msgs=msgs,
+            media_type=media_type,
+            caption=caption,
+            keyboard=_channel_keyboard()
+        )
 
         # Update admin message to show success
         await callback.message.edit_text(
