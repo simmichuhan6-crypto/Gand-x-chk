@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "http://93.127.166.11:8081/"
+API_BASE_URL = "https://athfbsxht-ca41ee0a4e3f.herokuapp.com"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
