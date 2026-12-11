@@ -19,13 +19,13 @@ from aiogram.types import FSInputFile
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 # ADD YOUR TELEGRAM ID HERE
-ADMIN_IDS = [8662263918]
+ADMIN_IDS = [8794716905]
 
 # Test card to verify site functionality
 TEST_CARD = "4000223372377978|05|29|651"
 
 # API Configuration
-API_BASE_URL = "https://apiforotherr-a2d87ea00449.herokuapp.com"
+API_BASE_URL = "https://apikamal2nd-b94de1eaad98.herokuapp.com"
 #API_BASE_URL = "http://38.247.142.170:2000/shopii"
 # FIX #1: Increased timeout from 30s to 45s — many Shopify sites are slow
 API_TIMEOUT = 90
@@ -46,16 +46,16 @@ RETRY_DELAY_TIMEOUT = 2.0
 
 # Proxy List - Rotated randomly for each check
 PROXY_LIST = [
-    "http://3dfw7c6x:oSeqx0CNeV0k@103.183.121.128:58122",
-    "http://azqdr5vn:71WCPuMwyc72@103.183.121.211:11657",
-    "http://y7g4dd8d:Buw96jtGFKA5@103.183.121.59:34219",
-    "http://zqrn9y5d:zQRN9y5d@103.156.91.173:58798",
-    "http://dz46cabj:ksuRcKlNqJMU@103.161.113.230:18491",
-    "http://RrkJjUqfT:jYEH6Emdg@82.117.94.14:63126",
-    "http://1DnugnypC:4yPtzMd3f@193.254.17.97:64708",
-    "http://nWtrJqsb:RYYEE72Y@194.33.9.114:64170",
-    "http://nWtrJqsb:RYYEE72Y@194.33.9.136:49520",
-    "http://oldg6k2r:oLdG6k2R@135.148.117.75:59813",
+    "http://6E3aSge75Iupw3D:bt9olcNM75w6a4G@74.114.54.163:44884",
+    "http://57P9axfRaapWpH8:04dlyDLRZUqTRxm@206.206.70.167:43438",
+    "http://uncpjndo:w77Ebc0h2A@us9.cactussstp.com:81",
+    "http://g2rTXpNfPdcw2fzGtWKp62yH:nizar1elad2@it-mil.pvdata.host:8080",
+    "http://g2rTXpNfPdcw2fzGtWKp62yH:nizar1elad2@se-got.pvdata.host:8080",
+    "http://nizar1elad2:g2rTXpNfPdcw2fzGtWKp62yH@tw-tai.pvdata.host:8080",
+    "http://yefprelf:dr2gsmab@lv1.cactussstp.com:8080",
+    "http://g2rTXpNfPdcw2fzGtWKp62yH:nizar1elad2@id-jak.pvdata.host:8080",
+    "http://Unlimited_Tyrah-country-US:fyx2USxST8@axconnection.axeldev.me:3128",
+    "http://g2rTXpNfPdcw2fzGtWKp62yH:nizar1elad2@za-joh.pvdata.host:8080",
 ]
 
 # Bad proxies that failed - removed from rotation
