@@ -175,7 +175,7 @@ _start_msh_gc()
 
 router = Router()
 
-API_BASE_URL = "https://3pb2tx-ip-74-208-102-83.tunnelmole.net/"
+API_BASE_URL = "https://spring-greencrawdad.onpella.app"
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # CALLBACK DATA
